@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - IBBI University</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <style>
+    body { font-family: 'Inter', sans-serif; background: #f9fafb; }
+    .register-container { min-height: 100vh; }
+    .register-image { object-fit: cover; width: 100%; height: 100vh; }
+    @media (max-width: 991.98px) {
+      .register-image { height: 300px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container-fluid register-container">
+    <div class="row g-0">
+      <div class="col-lg-6 d-flex align-items-center justify-content-center bg-white p-5">
+        <div class="w-100" style="max-width: 400px;">
+          <div class="mb-4 text-center">
+            <img src="images/IBBI Logo.png" alt="IBBI Logo" style="max-width: 120px; margin-bottom: 16px;">
+            <h2 class="fw-bold mb-2">Create your account</h2>
+            <p class="text-muted mb-3">Already have an account? <a href="login_bootstrap.html">Log in</a></p>
+          </div>
+          <button class="btn btn-outline-secondary w-100 mb-3"><img src="images/google logo.png" alt="Google" style="height:20px;width:20px;margin-right:8px;">Continue with Google</button>
+          <div class="text-center my-3"><span class="text-muted">OR</span></div>
+          <form>
+            <div class="mb-3">
+              <label for="registerEmail" class="form-label">Email</label>
+              <input type="email" class="form-control" id="registerEmail" placeholder="Enter your email" required>
+            </div>
+            <div class="mb-3 position-relative">
+              <label for="registerPassword" class="form-label">Password</label>
+              <input type="password" class="form-control" id="registerPassword" placeholder="Enter your password" minlength="6" required>
+              <button type="button" class="btn btn-link btn-sm text-decoration-none position-absolute top-0 end-0 mt-2 me-2" id="toggleRegisterPassword" tabindex="-1">
+                <i class="bi bi-eye" id="registerEyeIcon"></i> <span id="registerShowText">Show</span>
+              </button>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Create free account</button>
+          </form>
+          <p class="text-center text-muted mt-4" style="font-size:0.95rem;">By signing up, you agree to our <a href="#">Terms of Service</a>.</p>
+        </div>
+      </div>
+      <div class="col-lg-6 d-none d-lg-block">
+        <img src="images/ibbi university.jpg" alt="IBBI Campus" class="register-image">
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+const toggleRegisterPassword = document.getElementById('toggleRegisterPassword');
+const registerPassword = document.getElementById('registerPassword');
+const registerEyeIcon = document.getElementById('registerEyeIcon');
+const registerShowText = document.getElementById('registerShowText');
+toggleRegisterPassword.addEventListener('click', function() {
+  if (registerPassword.type === 'password') {
+    registerPassword.type = 'text';
+    registerEyeIcon.classList.remove('bi-eye');
+    registerEyeIcon.classList.add('bi-eye-slash');
+    registerShowText.textContent = 'Hide';
+  } else {
+    registerPassword.type = 'password';
+    registerEyeIcon.classList.remove('bi-eye-slash');
+    registerEyeIcon.classList.add('bi-eye');
+    registerShowText.textContent = 'Show';
+  }
+});
+</script>
+</body>
+</html>
